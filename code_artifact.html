@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بطاقة هوية النبتة الوطنية - المملكة النباتية الأردنية</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Courier+Prime:wght@700&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            100: '#fef9c3',
+                            300: '#fde047',
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                            700: '#a16207',
+                        },
+                        emeraldCustom: {
+                            800: '#064e3b',
+                            900: '#022c22',
+                            950: '#011e17'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                        mrz: ['Courier Prime', 'monospace'],
+                        latinHeader: ['Cinzel', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: radial-gradient(circle at 50% 0%, #062f22 0%, #03140e 50%, #020907 100%);
+            color: #f8fafc;
+            font-family: 'Tajawal', sans-serif;
+            min-height: 100vh;
+        }
+
+        /* 3D Card Flip Perspective */
+        .card-perspective {
+            perspective: 1200px;
+        }
+
+        .id-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+
+        .id-card-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75), 0 0 25px rgba(234, 179, 8, 0.25);
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Guilloché & Security Patterns */
+        .guilloche-bg {
+            background-color: #f8fafc;
+            background-image: 
+                radial-gradient(circle at 50% 30%, rgba(5, 150, 105, 0.08) 0%, transparent 70%),
+                radial-gradient(circle at 80% 80%, rgba(202, 138, 4, 0.12) 0%, transparent 50%),
+                repeating-linear-gradient(60deg, rgba(6, 78, 59, 0.03) 0px, rgba(6, 78, 59, 0.03) 1px, transparent 1px, transparent 10px),
+                repeating-linear-gradient(-60deg, rgba(202, 138, 4, 0.03) 0px, rgba(202, 138, 4, 0.03) 1px, transparent 1px, transparent 10px);
+        }
+
+        /* Shiny Holographic Strip */
+        .hologram-strip {
+            background: linear-gradient(
+                135deg, 
+                rgba(255, 255, 255, 0) 0%, 
+                rgba(255, 255, 255, 0.4) 25%, 
+                rgba(234, 179, 8, 0.5) 45%,
+                rgba(16, 185, 129, 0.5) 65%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            background-size: 200% 200%;
+            animation: shimmer 6s infinite linear;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% -200%; }
+            100% { background-position: 200% 200%; }
+        }
+
+        /* Realistic Metallic Smart Chip */
+        .smart-chip {
+            width: 44px;
+            height: 34px;
+            background: linear-gradient(135deg, #fef08a 0%, #eab308 40%, #854d0e 80%, #fef08a 100%);
+            border-radius: 6px;
+            border: 1px solid #713f12;
+            position: relative;
+            box-shadow: inset 0 1px 3px rgba(255,255,255,0.6), inset 0 -1px 3px rgba(0,0,0,0.4), 0 2px 4px rgba(0,0,0,0.3);
+        }
+        .smart-chip::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 0; right: 0;
+            height: 1px;
+            background: rgba(113, 63, 18, 0.6);
+        }
+        .smart-chip::before {
+            content: '';
+            position: absolute;
+            left: 35%; right: 35%; top: 0; bottom: 0;
+            border-left: 1px solid rgba(113, 63, 18, 0.6);
+            border-right: 1px solid rgba(113, 63, 18, 0.6);
+        }
+
+        /* LTR Enforced Class for National Number */
+        .national-num-ltr {
+            direction: ltr !important;
+            unicode-bidi: isolate !important;
+            display: inline-block;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #021e17; }
+        ::-webkit-scrollbar-thumb { background: #eab308; border-radius: 3px; }
+    </style>
+</head>
+<body class="flex flex-col justify-between min-h-screen selection:bg-gold-500 selection:text-slate-950">
+
+    <header class="bg-emeraldCustom-950/80 backdrop-blur-xl sticky top-0 z-40 border-b border-gold-500/30 shadow-2xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Brand Title -->
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 bg-gradient-to-br from-gold-400 via-emerald-700 to-emeraldCustom-900 text-gold-100 rounded-2xl flex items-center justify-center shadow-lg border border-gold-400/50 text-2xl">
+                        <i class="fa-solid fa-crown text-gold-300 drop-shadow"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-emerald-200 to-gold-400 tracking-tight flex items-center gap-2">
+                            <span>المملكة النباتية الأردنية</span>
+                            <span class="text-[10px] bg-emerald-800/80 text-gold-300 px-2.5 py-0.5 rounded-full border border-gold-500/40 font-bold">الأردن</span>
+                        </h1>
+                        <p class="text-xs text-emerald-300/70 font-bold">دائرة الاحوال والبطاقات الوطنية الذكية للنباتات</p>
+                    </div>
+                </div>
+
+                <!-- Add New Plant ID Button -->
+                <button onclick="openStep1Modal()" class="bg-gradient-to-r from-gold-500 via-emerald-600 to-emerald-800 hover:from-gold-400 hover:to-emerald-700 text-slate-950 hover:text-white px-5 py-3 rounded-2xl text-xs sm:text-sm font-black shadow-lg shadow-emerald-950/80 border border-gold-400/60 transition-all duration-300 flex items-center gap-2 active:scale-95 group">
+                    <i class="fa-solid fa-id-card-clip text-base text-slate-950 group-hover:text-amber-300 transition-colors"></i>
+                    <span>إصدار بطاقة شخصية جديدة</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+        <!-- DASHBOARD BANNER -->
+        <div class="bg-emeraldCustom-950/60 backdrop-blur-md rounded-3xl p-6 sm:p-8 border border-gold-500/30 shadow-2xl flex flex-col md:flex-row justify-between items-stretch md:items-center gap-6 relative overflow-hidden">
+            <div class="space-y-2 relative z-10">
+                <span class="bg-gold-500/10 text-gold-300 text-xs font-bold px-3.5 py-1.5 rounded-full border border-gold-500/40 inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-shield-halved text-gold-400"></i> النظام الملكي الموحد للهويات النباتية الذكية
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-black text-white">سجل الهويات الوطنية المعتمدة 👑</h2>
+                <p class="text-slate-300 text-xs sm:text-sm max-w-xl leading-relaxed">
+                    بطاقات شخصية تفاعلية مصممة وفق أرقى معايير الهويات الوطنية الأردنية الذكية. انقر على أي بطاقة لقلبها (3D Flip) وللدخول إلى صفحة تفاصيل وتوثيق التسميد.
+                </p>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="flex flex-wrap sm:flex-nowrap gap-4 relative z-10">
+                <div class="bg-emeraldCustom-900/90 border border-emerald-500/40 p-4 rounded-2xl flex items-center gap-3.5 flex-1 min-w-[140px] shadow-lg">
+                    <div class="w-11 h-11 bg-emerald-600/30 text-emerald-300 rounded-xl flex items-center justify-center text-xl border border-emerald-500/30">
+                        <i class="fa-solid fa-address-card"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-400 block font-bold">الهويات الصادرة</span>
+                        <span id="stat-total-cards" class="text-2xl font-black text-gold-400">0</span>
+                    </div>
+                </div>
+
+                <div class="bg-emeraldCustom-900/90 border border-gold-500/40 p-4 rounded-2xl flex items-center gap-3.5 flex-1 min-w-[140px] shadow-lg">
+                    <div class="w-11 h-11 bg-amber-500/20 text-gold-400 rounded-xl flex items-center justify-center text-xl border border-gold-500/30">
+                        <i class="fa-solid fa-flask-vial"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-400 block font-bold">تستحق التسميد</span>
+                        <span id="stat-fertilize-due" class="text-2xl font-black text-rose-400">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Background Luxury Graphic -->
+            <div class="absolute -left-12 -bottom-12 text-emerald-800/20 text-9xl pointer-events-none select-none">
+                <i class="fa-solid fa-crown"></i>
+            </div>
+        </div>
+
+        <!-- CARDS GRID CONTAINER -->
+        <div id="cards-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Dynamic Plant ID Cards Rendered via JS -->
+        </div>
+
+        <!-- EMPTY STATE -->
+        <div id="empty-state" class="text-center py-16 px-6 bg-emeraldCustom-950/40 rounded-3xl border-2 border-dashed border-gold-500/30 shadow-2xl max-w-2xl mx-auto my-8">
+            <div class="w-20 h-20 bg-gold-500/10 text-gold-400 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl border border-gold-500/40 shadow-inner">
+                <i class="fa-solid fa-id-card"></i>
+            </div>
+            <h3 class="text-2xl font-black text-white">لا توجد بطاقات مسجلة حالياً</h3>
+            <p class="text-slate-400 text-sm max-w-md mx-auto mt-2 leading-relaxed">
+                ابدأ الآن بإصدار أول هوية شخصية معتمدة لزريعتك ونباتاتك الوطنية بنظام المحاكاة الأردني الذكي.
+            </p>
+            <button onclick="openStep1Modal()" class="mt-6 bg-gradient-to-r from-gold-500 via-emerald-600 to-emerald-800 text-slate-950 font-black px-8 py-3.5 rounded-2xl text-sm shadow-xl border border-gold-400/50 hover:text-white transition-all inline-flex items-center gap-2">
+                <i class="fa-solid fa-plus text-base"></i>
+                <span>إصدار بطاقة هوية فوراً</span>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- MODAL STEP 1: PLANT DETAILS -->
+    <div id="modal-step1" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center hidden p-4 overflow-y-auto">
+        <div class="bg-emeraldCustom-950 border border-gold-500/40 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative my-8 text-slate-100">
+            <button onclick="closeModal('modal-step1')" class="absolute top-5 left-5 text-slate-400 hover:text-white w-9 h-9 flex items-center justify-center rounded-full bg-slate-800/80 transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-3.5 mb-6">
+                <div class="w-10 h-10 bg-gold-500/20 text-gold-400 rounded-xl flex items-center justify-center text-lg border border-gold-500/40">
+                    <i class="fa-solid fa-1"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-black text-gold-400">بيانات السجل المدني للنبتة</h3>
+                    <p class="text-xs text-slate-400">الخطوة الأولى: إدخال الأسماء وجدول التسميد</p>
+                </div>
+            </div>
+
+            <form id="form-step1" onsubmit="handleStep1Submit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">الاسم الكامل للنبتة (بالعربية) <span class="text-rose-400">*</span></label>
+                    <input type="text" id="input-name-ar" required placeholder="مثال: ياسمين البلدي، مونستيرا الملكية..." class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-emerald-500/30 text-white focus:outline-none focus:border-gold-500 text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">الاسم باللغة الإنجليزية (English Name) <span class="text-rose-400">*</span></label>
+                    <input type="text" id="input-name-en" required placeholder="e.g. Jasmine Bloom, Monstera Deliciosa" class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-emerald-500/30 text-white focus:outline-none focus:border-gold-500 text-sm" style="direction: ltr;">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-2">صورة النبتة للهوية الشخصية</label>
+                    <div class="flex gap-2 mb-2 bg-slate-900 p-1.5 rounded-xl text-xs">
+                        <button type="button" id="tab-btn-file" onclick="switchImageSource('file')" class="flex-1 py-2 font-bold rounded-lg bg-emerald-700 text-gold-300 transition">رفع صورة من الجهاز</button>
+                        <button type="button" id="tab-btn-url" onclick="switchImageSource('url')" class="flex-1 py-2 font-bold rounded-lg text-slate-400 hover:text-white transition">رابط صورة (URL)</button>
+                    </div>
+
+                    <div id="img-source-file">
+                        <label class="border-2 border-dashed border-emerald-500/30 hover:border-gold-500/60 rounded-2xl p-4 flex flex-col items-center justify-center cursor-pointer bg-slate-900/50 transition">
+                            <i class="fa-solid fa-cloud-arrow-up text-2xl text-gold-400 mb-1"></i>
+                            <span class="text-xs text-slate-300 font-bold">اضغط لاختيار صورة النبتة</span>
+                            <input type="file" id="input-file" accept="image/*" onchange="handleFileSelect(event)" class="hidden">
+                        </label>
+                    </div>
+
+                    <div id="img-source-url" class="hidden">
+                        <input type="url" id="input-url" placeholder="https://images.unsplash.com/photo-1614594975525-e45190c55d0b" oninput="previewImageFromUrl()" class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-emerald-500/30 text-white focus:outline-none focus:border-gold-500 text-sm" style="direction: ltr;">
+                    </div>
+
+                    <div id="preview-box" class="mt-3 relative hidden flex justify-center">
+                        <img id="preview-img" class="w-24 h-28 object-cover rounded-xl border-2 border-gold-400 shadow-lg" alt="معاينة">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">تكرار التسميد المطلوبة (كل كم يوم؟) <span class="text-rose-400">*</span></label>
+                    <div class="relative">
+                        <input type="number" id="input-interval" min="1" max="365" value="14" required class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-emerald-500/30 text-white focus:outline-none focus:border-gold-500 text-sm">
+                        <span class="absolute left-3 top-3 text-xs text-slate-400 font-bold">أيام</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 mt-4 bg-gradient-to-r from-gold-500 via-emerald-600 to-emerald-800 hover:from-gold-400 hover:to-emerald-700 text-slate-950 hover:text-white font-black rounded-xl text-sm transition shadow-lg border border-gold-400/50 flex items-center justify-center gap-2">
+                    <span>الانتقال لاختيار الرتبة الرسمية</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL STEP 2: RANK SELECTION -->
+    <div id="modal-step2" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center hidden p-4 overflow-y-auto">
+        <div class="bg-emeraldCustom-950 border border-gold-500/40 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative my-8 text-slate-100">
+            <div class="flex items-center gap-3.5 mb-6">
+                <div class="w-10 h-10 bg-gold-500/20 text-gold-400 rounded-xl flex items-center justify-center text-lg border border-gold-500/40">
+                    <i class="fa-solid fa-crown"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-black text-gold-400">تعيين الرتبة واللقب الملكي</h3>
+                    <p class="text-xs text-slate-400">الخطوة الثانية: حدد رتبة النبتة المعتمدة رسمياً</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 mb-6" id="rank-options-grid">
+                <!-- Injected via JS -->
+            </div>
+
+            <div class="flex gap-3">
+                <button type="button" onclick="closeModal('modal-step2'); openModal('modal-step1');" class="w-1/3 py-3 bg-slate-900 hover:bg-slate-800 text-slate-300 font-bold rounded-xl text-xs border border-slate-700">
+                    رجوع
+                </button>
+                <button type="button" onclick="completeRegistration()" class="w-2/3 py-3.5 bg-gradient-to-r from-gold-500 via-gold-400 to-amber-600 hover:from-gold-300 hover:to-gold-500 text-slate-950 font-black rounded-xl text-xs shadow-xl flex items-center justify-center gap-2 border border-gold-300">
+                    <i class="fa-solid fa-certificate"></i>
+                    <span>إصدار الهوية الوطنية فوراً</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: PLANT FULL DETAILS & FERTILIZER MANAGEMENT -->
+    <div id="modal-details" class="fixed inset-0 bg-slate-950/90 backdrop-blur-lg z-50 flex items-center justify-center hidden p-4 overflow-y-auto">
+        <div class="bg-emeraldCustom-950 border-2 border-gold-500/50 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative my-8 text-slate-100">
+            <!-- Close Button -->
+            <button onclick="closeModal('modal-details')" class="absolute top-5 left-5 text-slate-400 hover:text-white w-9 h-9 flex items-center justify-center rounded-full bg-slate-800/80 transition z-10">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Modal Header -->
+            <div class="flex items-center gap-4 border-b border-gold-500/30 pb-5 mb-6">
+                <div id="detail-modal-avatar-box" class="w-16 h-16 rounded-2xl overflow-hidden border-2 border-gold-400 shadow-lg flex-shrink-0 bg-slate-900">
+                    <img id="detail-modal-img" src="" alt="نبتة" class="w-full h-full object-cover">
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h3 id="detail-modal-name-ar" class="text-2xl font-black text-gold-300">اسم النبتة</h3>
+                        <span id="detail-modal-rank-badge" class="bg-gold-500/20 text-gold-300 text-xs px-2.5 py-0.5 rounded-full border border-gold-500/40 font-bold"></span>
+                    </div>
+                    <p id="detail-modal-name-en" class="text-xs text-slate-400 font-sans tracking-wide mt-0.5">English Name</p>
+                    <div class="text-[11px] text-emerald-400 font-mono mt-1 font-bold flex items-center gap-1.5">
+                        <span>الرقم الوطني:</span>
+                        <span id="detail-modal-national-no" class="national-num-ltr font-mrz tracking-widest text-gold-300">300XXXXXXX</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Grid -->
+            <div class="space-y-6">
+                
+                <!-- General Info Box -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-slate-900/80 p-4 rounded-2xl border border-emerald-500/30 text-xs">
+                    <div>
+                        <span class="text-slate-400 block font-bold">مكان الإقامة:</span>
+                        <span id="detail-modal-location" class="font-black text-emerald-300 text-sm">إربد - حبكا</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block font-bold">تاريخ الإصدار:</span>
+                        <span id="detail-modal-issue-date" class="font-bold text-white text-xs">2026/01/01</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block font-bold">تكرار التسميد:</span>
+                        <span id="detail-modal-interval" class="font-bold text-gold-400 text-xs">كل 14 يوم</span>
+                    </div>
+                </div>
+
+                <!-- Fertilizer Tracker Box -->
+                <div class="bg-slate-900/90 p-5 rounded-2xl border border-gold-500/40 space-y-4">
+                    <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                        <span class="text-sm font-black text-gold-300 flex items-center gap-2">
+                            <i class="fa-solid fa-flask-vial text-emerald-400"></i> سجل ومتابعة التسميد
+                        </span>
+                        <span id="detail-modal-status-badge" class="text-xs font-black px-3 py-1 rounded-xl shadow">
+                            حالة التسميد
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-950 p-4 rounded-xl border border-slate-800">
+                        <div>
+                            <span class="text-slate-400 block mb-1 font-bold">آخر عملية تسميد مسجلة:</span>
+                            <span id="detail-modal-last-date" class="font-bold text-gold-300 block text-sm">---</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-400 block mb-1 font-bold">موعد التسميد القادم:</span>
+                            <span id="detail-modal-next-date" class="font-bold text-emerald-400 block text-sm">---</span>
+                        </div>
+                    </div>
+
+                    <!-- Action Fertilize Button -->
+                    <button id="btn-modal-fertilize-now" onclick="" class="w-full py-3.5 bg-gradient-to-r from-emerald-600 via-emerald-700 to-emerald-800 hover:from-emerald-500 hover:to-emerald-700 text-gold-200 font-black rounded-xl text-xs sm:text-sm shadow-xl border border-gold-400/50 flex items-center justify-center gap-2 active:scale-95 transition">
+                        <i class="fa-solid fa-square-check text-base text-gold-300"></i>
+                        <span>تأكيد التسميد اليوم وتسجيل الوقت بالدقيقة 🧪</span>
+                    </button>
+                </div>
+
+                <!-- Notes & Fertilizer Type Editor -->
+                <div class="space-y-2">
+                    <label class="block text-xs font-bold text-slate-300 flex items-center gap-1.5">
+                        <i class="fa-solid fa-pen-to-square text-gold-400"></i> ملاحظات النبتة ونوع السماد المستخدم:
+                    </label>
+                    <textarea id="detail-modal-notes" rows="3" placeholder="اكتب نوع السماد المستخدم (مثال: NPK 20-20-20)، أو ملاحظات النمو، السقي، والإضاءة..." class="w-full p-3.5 rounded-xl bg-slate-900 border border-emerald-500/30 text-white text-xs focus:outline-none focus:border-gold-500 leading-relaxed"></textarea>
+                    
+                    <button onclick="savePlantNotes()" class="w-full py-2.5 bg-emerald-800 hover:bg-emerald-700 text-gold-300 font-bold rounded-xl text-xs border border-emerald-500/40 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        <span>حفظ الملاحظات والمعلومات</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 left-6 z-50 bg-emeraldCustom-950/95 text-gold-300 border border-gold-500/50 backdrop-blur-md px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3.5 transition-all duration-300 transform translate-y-20 opacity-0 pointer-events-none">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-xl"></i>
+        <span id="toast-msg" class="text-xs sm:text-sm font-bold text-white">تمت العملية بنجاح!</span>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-emeraldCustom-950/90 border-t border-gold-500/30 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-400 space-y-2">
+            <div class="flex justify-center items-center gap-2 text-gold-400 font-black text-sm">
+                <i class="fa-solid fa-crown text-emerald-400"></i> المملكة النباتية العربية الهاشمية
+            </div>
+            <p class="text-slate-500">جميع الحقوق محفوظة - نظام الهويات الأردنية الذكية وسجلات التسميد الملكي © 2026</p>
+        </div>
+    </footer>
+
+    <script>
+        // LUXURY RANKS DEFINITION
+        const RANKS_LIST = [
+            { id: 'princess', name: 'أميرة الصالة', titleEn: 'Living Room Princess', icon: '👑' },
+            { id: 'queen', name: 'الزهرة الملكية', titleEn: 'Royal Blossom', icon: '🏵️' },
+            { id: 'champion', name: 'بطلة الحديقة', titleEn: 'Garden Champion', icon: '🌟' },
+            { id: 'golden', name: 'الشتلة الذهبية', titleEn: 'Golden Seedling', icon: '🌿' },
+            { id: 'commander', name: 'القائد الأخضر', titleEn: 'Green Commander', icon: '🛡️' },
+            { id: 'ambassador', name: 'سفيرة العطر', titleEn: 'Aroma Ambassador', icon: '🌸' },
+            { id: 'duke', name: 'دوقة الظل', titleEn: 'Duchess of Shade', icon: '🍃' },
+            { id: 'baron', name: 'بارون الشرفة', titleEn: 'Balcony Baron', icon: '🪴' }
+        ];
+
+        // APP STATE
+        let plantCards = [];
+        let currentImageData = '';
+        let selectedRankObj = RANKS_LIST[0];
+        let pendingPlantData = null;
+        let activeModalPlantId = null;
+
+        // INITIALIZATION
+        window.onload = function() {
+            loadCardsFromStorage();
+            renderRankSelectionGrid();
+        };
+
+        // STORAGE MANAGEMENT
+        function loadCardsFromStorage() {
+            const data = localStorage.getItem('jordan_plant_national_ids_v3');
+            if (data) {
+                try {
+                    plantCards = JSON.parse(data);
+                } catch(e) {
+                    plantCards = [];
+                }
+            } else {
+                plantCards = [createDefaultSamplePlant()];
+                saveCardsToStorage();
+            }
+            renderAllCards();
+            updateStats();
+        }
+
+        function saveCardsToStorage() {
+            localStorage.setItem('jordan_plant_national_ids_v3', JSON.stringify(plantCards));
+            updateStats();
+        }
+
+        // Helper: Generate 10-Digit National ID Starting with 300 strictly LTR
+        function generateNationalNumber() {
+            const randomDigits = Math.floor(1000000 + Math.random() * 9000000); // 7 digits
+            return `300${randomDigits}`; // Exact 10 digits starting with 300
+        }
+
+        function createDefaultSamplePlant() {
+            const today = new Date();
+            const expire = new Date();
+            expire.setFullYear(today.getFullYear() + 2);
+
+            return {
+                id: 'card-' + Date.now(),
+                nationalNo: generateNationalNumber(),
+                nameAr: 'مونستيرا الصالة الملكية',
+                nameEn: 'Monstera Deliciosa',
+                image: '',
+                rank: RANKS_LIST[0],
+                location: 'إربد - حبكا',
+                nationality: 'Jordanian Flora / نباتية أصيلة',
+                issueDate: formatDate(today),
+                expireDate: formatDate(expire),
+                intervalDays: 10,
+                lastFertilizedTime: new Date().toISOString(),
+                notes: 'نوع السماد المستخدم: NPK 20-20-20 متعادل. النبتة بحالة ممتازة وتتلقى إضاءة غير مباشرة.',
+                isFlipped: false
+            };
+        }
+
+        // RENDER RANK SELECTION IN MODAL 2
+        function renderRankSelectionGrid() {
+            const container = document.getElementById('rank-options-grid');
+            container.innerHTML = '';
+
+            RANKS_LIST.forEach((rank) => {
+                const isSelected = selectedRankObj.id === rank.id;
+                const div = document.createElement('div');
+                div.className = `p-3.5 rounded-2xl border-2 cursor-pointer transition-all flex items-center gap-3 ${isSelected ? 'border-gold-400 bg-gold-500/15 shadow-lg shadow-gold-500/10' : 'border-slate-800 bg-slate-900/80 hover:border-slate-700'}`;
+                div.onclick = () => selectRank(rank);
+
+                div.innerHTML = `
+                    <div class="text-2xl">${rank.icon}</div>
+                    <div class="overflow-hidden">
+                        <div class="text-xs font-black text-gold-300 truncate">${rank.name}</div>
+                        <div class="text-[10px] text-slate-400 truncate">${rank.titleEn}</div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function selectRank(rank) {
+            selectedRankObj = rank;
+            renderRankSelectionGrid();
+        }
+
+        function renderAllCards() {
+            const grid = document.getElementById('cards-grid');
+            const emptyState = document.getElementById('empty-state');
+            grid.innerHTML = '';
+
+            if (plantCards.length === 0) {
+                emptyState.classList.remove('hidden');
+                grid.classList.add('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+                grid.classList.remove('hidden');
+            }
+
+            plantCards.forEach((plant) => {
+                const cardEl = document.createElement('div');
+                cardEl.className = 'card-perspective h-[420px] w-full';
+
+                const defaultAvatar = `https://placehold.co/400x500/022c22/facc15?text=${encodeURIComponent(plant.nameAr)}`;
+                const displayPhoto = plant.image || defaultAvatar;
+
+                // Fertilizer Status Calculation
+                const fertilizeStatus = getFertilizeStatus(plant.lastFertilizedTime, plant.intervalDays);
+                const mrzCleanName = plant.nameEn.replace(/[^a-zA-Z]/g, '').toUpperCase().padEnd(12, '<');
+
+                cardEl.innerHTML = `
+                    <div id="card-inner-${plant.id}" class="id-card-inner ${plant.isFlipped ? 'is-flipped' : ''}">
+                        
+                        <!-- ================= FRONT FACE (HIGH SECURITY ID) ================= -->
+                        <div class="card-face guilloche-bg text-slate-900 p-5 flex flex-col justify-between relative border-2 border-gold-500/60 shadow-2xl">
+                            
+                            <!-- Holographic Overlay Strip -->
+                            <div class="hologram-strip absolute inset-0 pointer-events-none opacity-30"></div>
+
+                            <!-- CARD HEADER -->
+                            <div class="relative z-10">
+                                <div class="flex justify-between items-center border-b-2 border-emerald-900/30 pb-2 flex-row-reverse">
+                                    <div class="text-right">
+                                        <span class="bg-emerald-950 text-gold-300 text-[10px] font-black px-2.5 py-1 rounded-lg border border-gold-400/80 shadow">بطاقة شخصية</span>
+                                        <p class="text-[8px] font-black text-slate-600 block mt-0.5 tracking-tighter">NATIONAL SMART IDENTITY</p>
+                                    </div>
+
+                                    <div class="flex items-center gap-2">
+                                        <div>
+                                            <h4 class="text-xs sm:text-sm font-black text-emerald-950 tracking-tight leading-none text-left">المملكة النباتية الأردنية</h4>
+                                            <p class="text-[8px] font-black text-gold-700 tracking-wider font-latinHeader text-left">HASHEMITE KINGDOM OF PLANTIA</p>
+                                        </div>
+                                        <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-emerald-900 via-emerald-800 to-gold-500 flex items-center justify-center text-gold-300 text-base shadow border border-gold-300">
+                                            <i class="fa-solid fa-crown"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- CARD MIDDLE: CHIP, PHOTO & DETAILS -->
+                            <div class="grid grid-cols-12 gap-3 items-center my-auto relative z-10">
+                                
+                                <!-- Photo & Smart Chip Column -->
+                                <div class="col-span-4 flex flex-col items-center gap-2">
+                                    <div class="smart-chip w-full"></div>
+                                    
+                                    <div class="relative w-full h-32 rounded-xl overflow-hidden border-2 border-emerald-900/50 shadow-md bg-slate-200 group">
+                                        <img src="${displayPhoto}" alt="${plant.nameAr}" class="w-full h-full object-cover" onerror="this.src='${defaultAvatar}'">
+                                        <div class="absolute bottom-1 right-1 bg-emerald-950/80 text-gold-300 text-[7px] px-1.5 py-0.5 rounded border border-gold-400/40 font-mono">
+                                            VERIFIED
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Details Column -->
+                                <div class="col-span-8 text-xs space-y-1 pr-1">
+                                    
+                                    <!-- National ID Number Bar Code Box (LTR Strict) -->
+                                    <div class="bg-emerald-950 text-gold-300 px-3 py-1.5 rounded-xl border border-gold-400/60 flex justify-between items-center shadow-sm">
+                                        <span class="text-[9px] font-bold text-slate-300">الرقم الوطني:</span>
+                                        <span class="font-mrz font-black text-sm sm:text-base tracking-widest text-gold-300 national-num-ltr">${plant.nationalNo}</span>
+                                    </div>
+
+                                    <!-- Arabic Name -->
+                                    <div>
+                                        <span class="text-[9px] text-slate-500 font-bold block">الاسم الكامل:</span>
+                                        <span class="font-black text-slate-900 text-sm sm:text-base leading-tight block truncate">${plant.nameAr}</span>
+                                    </div>
+
+                                    <!-- English Name -->
+                                    <div>
+                                        <span class="text-[8px] text-slate-500 font-bold block">Full Name:</span>
+                                        <span class="font-bold text-slate-800 text-xs block truncate font-sans">${plant.nameEn}</span>
+                                    </div>
+
+                                    <!-- Location & Rank Badge -->
+                                    <div class="grid grid-cols-2 gap-1.5 pt-1 border-t border-emerald-900/20">
+                                        <div>
+                                            <span class="text-[8px] text-slate-500 font-bold block">مكان الإقامة:</span>
+                                            <span class="font-black text-emerald-950 text-[10px]">${plant.location}</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-[8px] text-slate-500 font-bold block">الرتبة المعتمدة:</span>
+                                            <span class="font-black text-gold-700 text-[10px] sm:text-[11px]">${plant.rank.icon} ${plant.rank.name}</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Dates -->
+                                    <div class="grid grid-cols-2 gap-1 text-[8px] sm:text-[9px] pt-0.5">
+                                        <div>
+                                            <span class="text-slate-500 font-bold">تاريخ الإصدار:</span>
+                                            <span class="font-bold text-slate-900 block">${plant.issueDate}</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-slate-500 font-bold">تاريخ الانتهاء:</span>
+                                            <span class="font-bold text-slate-900 block">${plant.expireDate}</span>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- CARD FOOTER & FLIP BUTTON -->
+                            <div class="pt-2 border-t border-emerald-900/30 flex justify-between items-center relative z-10">
+                                <span class="text-[8px] sm:text-[9px] font-bold text-slate-700">الجنسية: <strong class="text-emerald-950 font-black">${plant.nationality}</strong></span>
+                                
+                                <button onclick="toggleCardFlip('${plant.id}')" class="bg-gradient-to-r from-emerald-900 to-emerald-950 hover:from-emerald-800 hover:to-emerald-900 text-gold-300 text-xs px-3 py-1.5 rounded-xl font-black flex items-center gap-1.5 shadow-md border border-gold-400/40 transition active:scale-95">
+                                    <i class="fa-solid fa-arrows-rotate"></i>
+                                    <span>اقلب البطاقة 🔄</span>
+                                </button>
+                            </div>
+
+                        </div>
+
+
+                        <!-- ================= BACK FACE (SECURITY BACK & DETAILS BUTTON) ================= -->
+                        <div class="card-face card-back bg-emeraldCustom-950 text-slate-100 p-5 flex flex-col justify-between border-2 border-gold-500/60 shadow-2xl">
+                            
+                            <!-- Magnetic Security Bar -->
+                            <div>
+                                <div class="w-full h-9 bg-slate-950 border-y border-gold-500/40 flex items-center justify-between px-4">
+                                    <span class="text-[8px] text-gold-400 font-mrz tracking-widest">OFFICIAL BOTANICAL SMART CARD</span>
+                                    <i class="fa-solid fa-wifi text-gold-400 text-xs"></i>
+                                </div>
+                                <div class="flex justify-between items-center mt-2 px-1">
+                                    <span class="text-xs font-black text-gold-300 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-shield-halved"></i> سجل العناية والتسميد الذكي
+                                    </span>
+                                    <span class="text-[9px] bg-emerald-900/80 text-emerald-200 px-2 py-0.5 rounded-full border border-emerald-500/40">التكرار: كل ${plant.intervalDays} أيام</span>
+                                </div>
+                            </div>
+
+                            <!-- Fertilizer Status & MAIN DETAILS BUTTON -->
+                            <div class="bg-slate-900/90 p-3.5 rounded-2xl border border-emerald-500/30 space-y-3 my-auto text-center">
+                                <div class="flex justify-between items-center text-xs">
+                                    <span class="text-slate-400 font-bold">الحالة الطبية للنبتة:</span>
+                                    <span class="${fertilizeStatus.badgeClass} text-[11px] font-black px-2.5 py-0.5 rounded-xl shadow">
+                                        ${fertilizeStatus.text}
+                                    </span>
+                                </div>
+
+                                <!-- PROMINENT DETAILS BUTTON ON BACK OF CARD -->
+                                <button onclick="openPlantDetailsModal('${plant.id}')" class="w-full py-3 bg-gradient-to-r from-gold-500 via-gold-400 to-amber-600 hover:from-gold-300 hover:to-gold-500 text-slate-950 font-black rounded-xl shadow-xl text-xs sm:text-sm flex items-center justify-center gap-2 border border-gold-300 transition active:scale-95 group">
+                                    <i class="fa-solid fa-notes-medical text-base text-slate-900 group-hover:scale-110 transition-transform"></i>
+                                    <span>انقر للتفاصيل / سجل العناية والتسميد 📋</span>
+                                </button>
+
+                                <div class="flex justify-between items-center text-[10px] text-slate-400 pt-1">
+                                    <span>آخر تسميد: <strong class="text-gold-300">${fertilizeStatus.lastFormattedShort}</strong></span>
+                                    <span>القادم: <strong class="text-emerald-400">${fertilizeStatus.nextDateStr}</strong></span>
+                                </div>
+                            </div>
+
+                            <!-- Machine Readable Zone (MRZ Code Strip) & Flip Back -->
+                            <div>
+                                <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800 font-mrz text-[9px] text-emerald-400 tracking-wider space-y-0.5 select-none leading-none border-l-4 border-l-gold-400">
+                                    <div>I&lt;PLT${mrzCleanName}${plant.nationalNo.replace(/\s/g,'')}&lt;&lt;&lt;</div>
+                                    <div>9609168M2809162PLT&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;02</div>
+                                </div>
+
+                                <div class="flex justify-between items-center mt-2 px-1">
+                                    <button onclick="confirmDeleteCard('${plant.id}')" class="text-rose-400 text-xs font-bold hover:underline flex items-center gap-1">
+                                        <i class="fa-solid fa-trash-can"></i> حذف
+                                    </button>
+                                    <button onclick="toggleCardFlip('${plant.id}')" class="text-gold-400 text-xs font-bold hover:underline flex items-center gap-1.5">
+                                        <i class="fa-solid fa-arrow-left"></i> العودة لوجه الهوية
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                `;
+
+                grid.appendChild(cardEl);
+            });
+        }
+
+        function toggleCardFlip(id) {
+            const plant = plantCards.find(p => p.id === id);
+            if (plant) {
+                plant.isFlipped = !plant.isFlipped;
+                const inner = document.getElementById(`card-inner-${id}`);
+                if (inner) {
+                    inner.classList.toggle('is-flipped', plant.isFlipped);
+                }
+                saveCardsToStorage();
+            }
+        }
+
+        function getFertilizeStatus(lastFertilizedIso, intervalDays) {
+            const lastDate = new Date(lastFertilizedIso);
+            const nextDate = new Date(lastDate);
+            nextDate.setDate(lastDate.getDate() + parseInt(intervalDays));
+
+            const today = new Date();
+            const diffTime = nextDate - today;
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+            const formattedLastFull = lastDate.toLocaleDateString('ar-JO', { year: 'numeric', month: 'short', day: 'numeric' }) + 
+                                  ' (' + lastDate.toLocaleTimeString('ar-JO', { hour: '2-digit', minute: '2-digit' }) + ')';
+            
+            const formattedLastShort = lastDate.toLocaleDateString('ar-JO', { month: 'short', day: 'numeric' });
+            const formattedNext = nextDate.toLocaleDateString('ar-JO', { year: 'numeric', month: 'short', day: 'numeric' });
+
+            if (diffDays <= 0) {
+                return {
+                    isDue: true,
+                    text: 'تحتاج تسميد فوراً! ⚠️',
+                    badgeClass: 'bg-rose-600 text-white animate-pulse border border-rose-400',
+                    lastFormattedFull: formattedLastFull,
+                    lastFormattedShort: formattedLastShort,
+                    nextDateStr: formattedNext
+                };
+            } else {
+                return {
+                    isDue: false,
+                    text: `التسميد منتظم (متبقي ${diffDays} يوم)`,
+                    badgeClass: 'bg-emerald-900 text-gold-300 border border-emerald-500',
+                    lastFormattedFull: formattedLastFull,
+                    lastFormattedShort: formattedLastShort,
+                    nextDateStr: formattedNext
+                };
+            }
+        }
+
+        // OPEN DETAILS MODAL FOR SELECTED PLANT
+        function openPlantDetailsModal(id) {
+            const plant = plantCards.find(p => p.id === id);
+            if (!plant) return;
+
+            activeModalPlantId = id;
+
+            // Avatar & Name Setup
+            const defaultAvatar = `https://placehold.co/400x500/022c22/facc15?text=${encodeURIComponent(plant.nameAr)}`;
+            document.getElementById('detail-modal-img').src = plant.image || defaultAvatar;
+            document.getElementById('detail-modal-name-ar').innerText = plant.nameAr;
+            document.getElementById('detail-modal-name-en').innerText = plant.nameEn;
+            document.getElementById('detail-modal-national-no').innerText = plant.nationalNo;
+            document.getElementById('detail-modal-rank-badge').innerText = `${plant.rank.icon} ${plant.rank.name}`;
+            document.getElementById('detail-modal-location').innerText = plant.location;
+            document.getElementById('detail-modal-issue-date').innerText = plant.issueDate;
+            document.getElementById('detail-modal-interval').innerText = `كل ${plant.intervalDays} أيام`;
+
+            // Notes
+            document.getElementById('detail-modal-notes').value = plant.notes || '';
+
+            // Fertilizer Status Refresh
+            updateModalFertilizerInfo(plant);
+
+            openModal('modal-details');
+        }
+
+        function updateModalFertilizerInfo(plant) {
+            const status = getFertilizeStatus(plant.lastFertilizedTime, plant.intervalDays);
+            
+            const badgeEl = document.getElementById('detail-modal-status-badge');
+            badgeEl.innerText = status.text;
+            badgeEl.className = `${status.badgeClass} text-xs font-black px-3 py-1 rounded-xl shadow`;
+
+            document.getElementById('detail-modal-last-date').innerText = status.lastFormattedFull;
+            document.getElementById('detail-modal-next-date').innerText = status.nextDateStr;
+
+            const btn = document.getElementById('btn-modal-fertilize-now');
+            btn.onclick = function() {
+                markFertilizedInModal(plant.id);
+            };
+        }
+
+        function markFertilizedInModal(id) {
+            const plant = plantCards.find(p => p.id === id);
+            if (plant) {
+                plant.lastFertilizedTime = new Date().toISOString();
+                saveCardsToStorage();
+                renderAllCards();
+                updateModalFertilizerInfo(plant);
+                showToast(`تم توثيق تسميد النبتة (${plant.nameAr}) بنجاح الآن! 🧪✨`);
+            }
+        }
+
+        function savePlantNotes() {
+            if (!activeModalPlantId) return;
+            const plant = plantCards.find(p => p.id === activeModalPlantId);
+            if (plant) {
+                plant.notes = document.getElementById('detail-modal-notes').value.trim();
+                saveCardsToStorage();
+                showToast('تم حفظ ملاحظات النبتة ونوع السماد بنجاح! 💾');
+            }
+        }
+
+        // DELETE CARD
+        function confirmDeleteCard(id) {
+            const plant = plantCards.find(p => p.id === id);
+            if (plant && confirm(`هل أنت تأكد من إلغاء الهوية الوطنية للنبتة (${plant.nameAr})؟`)) {
+                plantCards = plantCards.filter(p => p.id !== id);
+                saveCardsToStorage();
+                renderAllCards();
+                showToast('تم إلغاء الهوية بنجاح.');
+            }
+        }
+
+        // MODAL MANAGEMENT HELPERS
+        function openStep1Modal() {
+            currentImageData = '';
+            document.getElementById('form-step1').reset();
+            document.getElementById('preview-box').classList.add('hidden');
+            openModal('modal-step1');
+        }
+
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        function switchImageSource(source) {
+            const fileDiv = document.getElementById('img-source-file');
+            const urlDiv = document.getElementById('img-source-url');
+            const fileBtn = document.getElementById('tab-btn-file');
+            const urlBtn = document.getElementById('tab-btn-url');
+
+            if (source === 'file') {
+                fileDiv.classList.remove('hidden');
+                urlDiv.classList.add('hidden');
+                fileBtn.className = 'flex-1 py-2 font-bold rounded-lg bg-emerald-700 text-gold-300 transition';
+                urlBtn.className = 'flex-1 py-2 font-bold rounded-lg text-slate-400 hover:text-white transition';
+            } else {
+                fileDiv.classList.add('hidden');
+                urlDiv.classList.remove('hidden');
+                urlBtn.className = 'flex-1 py-2 font-bold rounded-lg bg-emerald-700 text-gold-300 transition';
+                fileBtn.className = 'flex-1 py-2 font-bold rounded-lg text-slate-400 hover:text-white transition';
+            }
+        }
+
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    currentImageData = e.target.result;
+                    showPreviewImg(currentImageData);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function previewImageFromUrl() {
+            const url = document.getElementById('input-url').value;
+            if (url) {
+                currentImageData = url;
+                showPreviewImg(url);
+            }
+        }
+
+        function showPreviewImg(src) {
+            const box = document.getElementById('preview-box');
+            const img = document.getElementById('preview-img');
+            img.src = src;
+            box.classList.remove('hidden');
+        }
+
+        function handleStep1Submit(e) {
+            e.preventDefault();
+
+            pendingPlantData = {
+                nameAr: document.getElementById('input-name-ar').value.trim(),
+                nameEn: document.getElementById('input-name-en').value.trim(),
+                image: currentImageData,
+                intervalDays: parseInt(document.getElementById('input-interval').value) || 14
+            };
+
+            closeModal('modal-step1');
+            openModal('modal-step2');
+        }
+
+        function completeRegistration() {
+            if (!pendingPlantData) return;
+
+            const today = new Date();
+            const expire = new Date();
+            expire.setFullYear(today.getFullYear() + 2);
+
+            const newCard = {
+                id: 'card-' + Date.now(),
+                nationalNo: generateNationalNumber(),
+                nameAr: pendingPlantData.nameAr,
+                nameEn: pendingPlantData.nameEn,
+                image: pendingPlantData.image,
+                rank: selectedRankObj,
+                location: 'إربد - حبكا',
+                nationality: 'Jordanian Flora / نباتية أصيلة',
+                issueDate: formatDate(today),
+                expireDate: formatDate(expire),
+                intervalDays: pendingPlantData.intervalDays,
+                lastFertilizedTime: today.toISOString(),
+                notes: '',
+                isFlipped: false
+            };
+
+            plantCards.unshift(newCard);
+            saveCardsToStorage();
+            closeModal('modal-step2');
+            renderAllCards();
+            showToast(`تم إصدار البطاقة الوطنية للنبتة (${newCard.nameAr}) بنجاح! 👑`);
+        }
+
+        function formatDate(d) {
+            const year = d.getFullYear();
+            const month = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${year}/${month}/${day}`;
+        }
+
+        function updateStats() {
+            document.getElementById('stat-total-cards').innerText = plantCards.length;
+            
+            const dueCount = plantCards.filter(p => {
+                const status = getFertilizeStatus(p.lastFertilizedTime, p.intervalDays);
+                return status.isDue;
+            }).length;
+
+            document.getElementById('stat-fertilize-due').innerText = dueCount;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-msg');
+            msgEl.innerText = msg;
+
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
